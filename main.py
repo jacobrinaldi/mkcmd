@@ -27,8 +27,6 @@ validLang = [
     "bash",
     "ruby",
     "lua",
-    "php",
-    "perl",
 ]
 
 #fixing what was broken in last code commit
@@ -109,6 +107,56 @@ def bash():
     os.system(f"mv {commandName} {fileName}.sh")
     os.system(f"echo your command is done! run it with {commandName}")
 
+def rubyShebang():
+    print("adding a shebang line to your code")
+    t.sleep(1.25)
+    with open(f"{dir}/{fileName}.rb", "r+") as file:
+        color_content = file.read()
+        file.seek(0)
+        file.write("#!/usr/bin/env ruby\n" + color_content)
+    t.sleep(1.5)
+    os.chdir(dir)
+    os.system(f"mv {fileName}.rb {commandName}")
+    os.system(f"chmod +x {commandName}")
+    os.system(f"sudo mv {commandName} /usr/local/bin")
+    os.system(f"sudo cp /usr/local/bin/{commandName} .")
+    os.system(f"mv {commandName} {fileName}.rb")
+    os.system(f"echo your command is done! run it with {commandName}")
+
+def ruby():
+    os.chdir(dir)
+    os.system(f"mv {fileName}.rb {commandName}")
+    os.system(f"chmod +x {commandName}")
+    os.system(f"sudo mv {commandName} /usr/local/bin")
+    os.system(f"sudo cp /usr/local/bin/{commandName} .")
+    os.system(f"mv {commandName} {fileName}.rb")
+    os.system(f"echo your command is done! run it with {commandName}")
+
+def luaShebang():
+    print("adding a shebang line to your code")
+    t.sleep(1.25)
+    with open(f"{dir}/{fileName}.lua", "r+") as file:
+        color_content = file.read()
+        file.seek(0)
+        file.write("#!/usr/bin/env lua\n" + color_content)
+    t.sleep(1.5)
+    os.chdir(dir)
+    os.system(f"mv {fileName}.lua {commandName}")
+    os.system(f"chmod +x {commandName}")
+    os.system(f"sudo mv {commandName} /usr/local/bin")
+    os.system(f"sudo cp /usr/local/bin/{commandName} .")
+    os.system(f"mv {commandName} {fileName}.lua")
+    os.system(f"echo your command is done! run it with {commandName}")
+
+def lua():
+    os.chdir(dir)
+    os.system(f"mv {fileName}.rb {commandName}")
+    os.system(f"chmod +x {commandName}")
+    os.system(f"sudo mv {commandName} /usr/local/bin")
+    os.system(f"sudo cp /usr/local/bin/{commandName} .")
+    os.system(f"mv {commandName} {fileName}.rb")
+    os.system(f"echo your command is done! run it with {commandName}")
+
 def main():
     if lang in validLang:
         if lang.lower() == "python":
@@ -126,5 +174,17 @@ def main():
                 bashShebang()
             else:
                 bash()
+        if lang.lower() == "ruby":
+            if shebang.lower() == "yes":
+                rubyShebang()
+            else:
+                ruby()
+        if lang.lower() == "lua":
+            if shebang.lower() == "yes":
+                luaShebang()
+            else:
+                lua()
+        else:
+            print(f"Langauge not supported open an issue on github or email me at {email}")
 
 main()
