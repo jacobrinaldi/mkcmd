@@ -150,11 +150,11 @@ def luaShebang():
 
 def lua():
     os.chdir(dir)
-    os.system(f"mv {fileName}.rb {commandName}")
+    os.system(f"mv {fileName}.lua {commandName}")
     os.system(f"chmod +x {commandName}")
     os.system(f"sudo mv {commandName} /usr/local/bin")
     os.system(f"sudo cp /usr/local/bin/{commandName} .")
-    os.system(f"mv {commandName} {fileName}.rb")
+    os.system(f"mv {commandName} {fileName}.lua")
     os.system(f"echo your command is done! run it with {commandName}")
 
 def main():
