@@ -1,6 +1,5 @@
 #!/usr/bin/env python3)
 
-from curses import color_content
 import os
 import time as t
 
@@ -32,13 +31,16 @@ validLang = [
     "perl",
 ]
 
+#fixing what was broken in last code commit
+#install was broken due to a stupid install function that didnt work
+# added automatic shebang to code if user picks
 def pythonShebang():
     print("adding a shebang line to your code")
     t.sleep(1.25)
-    with open(f"{dir}/{fileName}.py") as file:
+    with open(f"{dir}/{fileName}.py", "+r") as file:
         color_content = file.read()
         file.seek(0)
-        file.write("#!/usr/bin/env python3\n")
+        file.write("#!/usr/bin/env python3\n" + color_content)
     t.sleep(1.5)
     os.chdir(dir)
     os.system(f"mv {fileName}.py {commandName}")
@@ -60,10 +62,10 @@ def python():
 def jsShebang():
     print("adding a shebang line to your code")
     t.sleep(1.25)
-    with open(f"{dir}/{fileName}.js") as file:
+    with open(f"{dir}/{fileName}.js", "r+") as file:
         color_content = file.read()
         file.seek(0)
-        file.write("#!/usr/bin/env node\n")
+        file.write("#!/usr/bin/env node\n" + color_content)
     t.sleep(1.5)
     os.chdir(dir)
     os.system(f"mv {fileName}.js {commandName}")
@@ -71,6 +73,15 @@ def jsShebang():
     os.system(f"sudo mv {commandName} /usr/local/bin")
     os.system(f"sudo cp /usr/local/bin/{commandName} .")
     os.system(f"mv {commandName} {fileName}.js")
+    os.system(f"echo your command is done! run it with {commandName}")
+
+def js():
+    os.chdir(dir)
+    os.system(f"mv {fileName}.py {commandName}")
+    os.system(f"chmod +x {commandName}")
+    os.system(f"sudo mv {commandName} /usr/local/bin")
+    os.system(f"sudo cp /usr/local/bin/{commandName} .")
+    os.system(f"mv {commandName} {fileName}.py")
     os.system(f"echo your command is done! run it with {commandName}")
 
 def main():
