@@ -135,9 +135,10 @@ If this fails, check your internet connection and GitHub access.
 
 ## Requirements
 
-- Linux
+- Linux, Mac or WSL
 - Python 3
 - curl (for installation)
+- git (for install via git clone)
 - sudo privileges (for system-wide installation)
 
 ## Contributing
@@ -146,7 +147,11 @@ Contributions, bug reports, and suggestions are welcome!
 
 Feel free to open an issue or submit a pull request.
 
-## License
+## Language support
 
-See the repository for license information.
+- Lua
+- Python
+- JavaScript
+- Ruby
+- Bash
 
