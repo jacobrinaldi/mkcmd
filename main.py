@@ -77,22 +77,54 @@ def jsShebang():
 
 def js():
     os.chdir(dir)
-    os.system(f"mv {fileName}.py {commandName}")
+    os.system(f"mv {fileName}.js {commandName}")
     os.system(f"chmod +x {commandName}")
     os.system(f"sudo mv {commandName} /usr/local/bin")
     os.system(f"sudo cp /usr/local/bin/{commandName} .")
-    os.system(f"mv {commandName} {fileName}.py")
+    os.system(f"mv {commandName} {fileName}.js")
+    os.system(f"echo your command is done! run it with {commandName}")
+
+def bashShebang():
+    print("adding a shebang line to your code")
+    t.sleep(1.25)
+    with open(f"{dir}/{fileName}.sh", "r+") as file:
+        color_content = file.read()
+        file.seek(0)
+        file.write("#!/usr/bin/env bash\n" + color_content)
+    t.sleep(1.5)
+    os.chdir(dir)
+    os.system(f"mv {fileName}.sh {commandName}")
+    os.system(f"chmod +x {commandName}")
+    os.system(f"sudo mv {commandName} /usr/local/bin")
+    os.system(f"sudo cp /usr/local/bin/{commandName} .")
+    os.system(f"mv {commandName} {fileName}.sh")
+    os.system(f"echo your command is done! run it with {commandName}")
+
+def bash():
+    os.chdir(dir)
+    os.system(f"mv {fileName}.sh {commandName}")
+    os.system(f"chmod +x {commandName}")
+    os.system(f"sudo mv {commandName} /usr/local/bin")
+    os.system(f"sudo cp /usr/local/bin/{commandName} .")
+    os.system(f"mv {commandName} {fileName}.sh")
     os.system(f"echo your command is done! run it with {commandName}")
 
 def main():
     if lang in validLang:
         if lang.lower() == "python":
-            if shebang == "yes":
+            if shebang.lower() == "yes":
                 pythonShebang()
             else:
                 python()
         if lang.lower() == "javascript":
-            if shebang == "yes":
+            if shebang.lower() == "yes":
                 jsShebang()
             else:
                 js()
+        if lang.lower() == "bash":
+            if shebang.lower() == "yes":
+                bashShebang()
+            else:
+                bash()
+
+main()
