@@ -160,27 +160,27 @@ def lua():
 def main():
     if lang in validLang:
         if lang.lower() == "python":
-            if shebang.lower() == "yes":
+            if shebang.lower() == "no":
                 pythonShebang()
             else:
                 python()
         if lang.lower() == "javascript":
-            if shebang.lower() == "yes":
+            if shebang.lower() == "no":
                 jsShebang()
             else:
                 js()
         if lang.lower() == "bash":
-            if shebang.lower() == "yes":
+            if shebang.lower() == "no":
                 bashShebang()
             else:
                 bash()
         if lang.lower() == "ruby":
-            if shebang.lower() == "yes":
+            if shebang.lower() == "no":
                 rubyShebang()
             else:
                 ruby()
         if lang.lower() == "lua":
-            if shebang.lower() == "yes":
+            if shebang.lower() == "no":
                 luaShebang()
             else:
                 lua()
