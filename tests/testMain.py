@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+#!/usr/bin/env python3
 #This folder is for tests
 # This file is for tests affecting main.py
 
@@ -17,8 +19,7 @@ lang = input("What language did you code your program in? ")
 dir = input("What is the path to your project? ")
 commandName = input("What do you want to name your command ")
 shebangpresent = input("Do you have a shebang line at the top? (if not thats fine theres no need to add it")
-shebang = ("placeholder")
-exetension = ("placeholder")
+
 
 
 email = "jacob.a.rinaldi@gmail.com"
@@ -61,51 +62,38 @@ def main():
     if lang in validLang():
         if shebangpresent == "no":
             if lang == "python":
-                global shebang
                 shebang = "python 3"
-                global exetension
                 exetension = "py"
                 installShebang()
             if lang == "javascript":
-                global shebang
                 shebang = "node"
-                global exetension
                 exetension = "js"
                 installShebang()
             if lang == "bash":
-                global shebang
                 shebang = "bash"
-                global exetension
                 exetension = "sh"
                 installShebang()
             if lang == "ruby":
-                global shebang
                 shebang = "ruby"
-                global exetension
                 exetension = "rb"
                 installShebang()
             if lang == "lua":
-                global exetension
+                shebang == "lua"
                 exetension = "lua"
                 install()
         else:
             if lang == "python":
-                global exetension
                 exetension = "py"
                 install()
             if lang == "javascript":
-                global exetension
                 exetension = "js"
                 install()
             if lang == "bash":
-                global exetension
                 exetension = "sh"
                 install()
             if lang == "ruby":
-                global exetension
                 exetension = "rb"
                 install()
             if lang == "lua":
-                global exetension
                 exetension = "lua"
                 install()
