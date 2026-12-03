@@ -184,7 +184,7 @@ def main():
                 luaShebang()
             else:
                 lua()
-        else:
-            print(f"Langauge not supported open an issue on github or email me at {email}")
+    else:
+        print(f"Langauge not supported open an issue on github or email me at {email}")
 
 main()
