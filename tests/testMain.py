@@ -2,6 +2,7 @@
 #!/usr/bin/env python3
 #This folder is for tests
 # This file is for tests affecting main.py
+#DO NOT TOUCH VERY BROKEN
 
 import os
 import time as t
