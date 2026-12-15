@@ -37,6 +37,15 @@ func main() {
 	case "lua":
 		//yo pass the ball (lua ver)
 		lua(path, prjName, cmdName)
+	case "javascript", "js":
+		//yo pass the ball (js ver)
+		js(path, prjName, cmdName)
+	case "bash":
+		//yo pass the bash (hehe get it?)
+		bash(path, prjName, cmdName)
+	case "ruby":
+		//yo pass the ball (ruby ver)
+		ruby(path, prjName, cmdName)
 	}
 }
 
