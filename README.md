@@ -37,18 +37,19 @@ Run the installer:
 ./install.sh
 ```
 
-The installer downloads the latest `main.py` and installs it into `/usr/local/bin/mkcmd`.
+The installer downloads `cmd.go`, builds it with Go, and installs the `mkcmd` executable into `/usr/local/bin`.
 
-You will be asked for your sudo password during installation.
+Go, curl, and sudo privileges are required. You will be asked for your sudo password during installation.
 
 #### Option 2: Manual installation
 
 If the installation script doesn't work, install manually:
 
 ```bash
-curl -fL https://raw.githubusercontent.com/jacobrinaldi/mkcmd/main/main.py -o /tmp/mkcmd
+curl -fL https://raw.githubusercontent.com/jacobrinaldi/mkcmd/main/cmd.go -o /tmp/cmd.go
+go build -o /tmp/mkcmd /tmp/cmd.go
 sudo install -m 755 /tmp/mkcmd /usr/local/bin/mkcmd
-rm /tmp/mkcmd
+rm /tmp/cmd.go /tmp/mkcmd
 ```
 
 ## Verify Installation
@@ -77,27 +78,27 @@ Follow the interactive prompts to create a command from your script.
 
 ## Troubleshooting
 
-### `curl: command not found`
+### `curl: command not found` or `go: command not found`
 
-Install curl:
+Install curl and Go:
 
 **Ubuntu/Debian:**
 
 ```bash
 sudo apt update
-sudo apt install curl
+sudo apt install curl golang-go
 ```
 
 **Fedora:**
 
 ```bash
-sudo dnf install curl
+sudo dnf install curl golang
 ```
 
 **Arch Linux:**
 
 ```bash
-sudo pacman -S curl
+sudo pacman -S curl go
 ```
 
 ### `Permission denied`
@@ -128,7 +129,7 @@ export PATH="/usr/local/bin:$PATH"
 Test the download:
 
 ```bash
-curl -fL https://raw.githubusercontent.com/jacobrinaldi/mkcmd/main/main.py -o /tmp/mkcmd-test
+curl -fL https://raw.githubusercontent.com/jacobrinaldi/mkcmd/main/cmd.go -o /tmp/cmd.go
 ```
 
 If this fails, check your internet connection and GitHub access.
@@ -136,8 +137,7 @@ If this fails, check your internet connection and GitHub access.
 ## Requirements
 
 - Linux, Mac or WSL
-- Python 3
-- curl (for installation)
+- Go and curl (for installation)
 - git (for install via git clone)
 - sudo privileges (for system-wide installation)
 
