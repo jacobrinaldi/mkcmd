@@ -5,10 +5,13 @@ import (
 	"os"
 	"os/exec"
 	"time"
+
+	"github.com/gen2brain/beeep"
+	//notifactions aka. useless
 )
 
 func main() {
-	// 9 errors without... still a warning tho... my code CANNOT be that shit
+	// 9 errors without... still a warning tho... my code CANNOT be that bad
 	if len(os.Args) < 5 {
 		fmt.Println("Usage: mkcmd <lang> <cmdName> <path> <prjName>")
 		os.Exit(1)
@@ -67,6 +70,7 @@ func python(path, prjName, cmdName string) {
 	mv2.Run()
 	//FINSHED (YIPPIE :D)
 	fmt.Println("YOUR COMMAND IS DONE!!! Run it anywhere with", cmdName)
+	beeep.Notify("Mkcmd", "Your command is done", "")
 }
 
 func golang(path, prjName, cmdName string) {
@@ -91,6 +95,7 @@ func golang(path, prjName, cmdName string) {
 
 	// FINISHED (YIPPIE :D)
 	fmt.Println("YOUR COMMAND IS DONE!!! Run it anywhere with", cmdName)
+	beeep.Notify("Mkcmd", "Your command is done", "")
 }
 
 func lua(path, prjName, cmdName string) {
@@ -116,6 +121,7 @@ func lua(path, prjName, cmdName string) {
 	mv2.Run()
 	//FINSHED (YIPPIE :D)
 	fmt.Println("YOUR COMMAND IS DONE!!! Run it anywhere with", cmdName)
+	beeep.Notify("Mkcmd", "Your command is done", "")
 }
 
 func js(path, prjName, cmdName string) {
@@ -141,6 +147,7 @@ func js(path, prjName, cmdName string) {
 	mv2.Run()
 	//FINSHED (YIPPIE :D)
 	fmt.Println("YOUR COMMAND IS DONE!!! Run it anywhere with", cmdName)
+	beeep.Notify("Mkcmd", "Your command is done", "")
 }
 
 func bash(path, prjName, cmdName string) {
@@ -166,6 +173,7 @@ func bash(path, prjName, cmdName string) {
 	mv2.Run()
 	//FINSHED (YIPPIE :D)
 	fmt.Println("YOUR COMMAND IS DONE!!! Run it anywhere with", cmdName)
+	beeep.Notify("Mkcmd", "Your command is done", "")
 }
 
 func ruby(path, prjName, cmdName string) {
@@ -191,4 +199,5 @@ func ruby(path, prjName, cmdName string) {
 	mv2.Run()
 	//FINSHED (YIPPIE :D)
 	fmt.Println("YOUR COMMAND IS DONE!!! Run it anywhere with", cmdName)
+	beeep.Notify("Mkcmd", "Your command is done", "")
 }
