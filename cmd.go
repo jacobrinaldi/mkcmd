@@ -8,24 +8,16 @@ import (
 )
 
 func main() {
-	//var
-	var lang string
-	var cmdName string
-	var path string
-	var prjName string
+	// 9 errors without... still a warning tho... my code CANNOT be that shit
+	if len(os.Args) < 5 {
+		fmt.Println("Usage: mkcmd <lang> <cmdName> <path> <prjName>")
+		os.Exit(1)
+	}
 
-	//def var
-	fmt.Print("What langague was your project coded in? ")
-	fmt.Scan(&lang)
-
-	fmt.Print("What do you want to name your command")
-	fmt.Scan(&cmdName)
-
-	fmt.Print("whats the path to your project")
-	fmt.Scan(&path)
-
-	fmt.Print("whats the name of your project (WITH OUT FILE EXTENSTION)")
-	fmt.Scan(&prjName)
+	lang := os.Args[1]
+	cmdName := os.Args[2]
+	path := os.Args[3]
+	prjName := os.Args[4]
 
 	switch lang {
 	case "python":
@@ -46,9 +38,10 @@ func main() {
 	case "ruby":
 		//yo pass the ball (ruby ver)
 		ruby(path, prjName, cmdName)
-	}
+
 	default:
 		fmt.Print("Langague isnt supported...")
+	}
 }
 
 func python(path, prjName, cmdName string) {
