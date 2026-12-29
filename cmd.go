@@ -47,6 +47,8 @@ func main() {
 		//yo pass the ball (ruby ver)
 		ruby(path, prjName, cmdName)
 	}
+	default:
+		fmt.Print("Langague isnt supported...")
 }
 
 func python(path, prjName, cmdName string) {
