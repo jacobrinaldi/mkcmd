@@ -1,4 +1,3 @@
-
 # mkcmd
 
 **Turn your scripts into commands you can run from anywhere.**
@@ -14,43 +13,27 @@
 
 ## Installation
 
-### Linux
+### Install with the script (recommended)
 
-#### Option 1: Install using the installation script (recommended)
-
-Clone the repository:
+The installer downloads the matching release binary and installs it to `/usr/local/bin`:
 
 ```bash
-git clone https://github.com/jacobrinaldi/mkcmd.git
-cd mkcmd
-```
-
-Make the installer executable:
-
-```bash
+curl -fsSL https://raw.githubusercontent.com/jacobrinaldi/mkcmd/main/install.sh -o install.sh
 chmod +x install.sh
-```
-
-Run the installer:
-
-```bash
 ./install.sh
 ```
 
-The installer downloads `cmd.go`, builds it with Go, and installs the `mkcmd` executable into `/usr/local/bin`.
+The installer supports Linux and macOS on x86_64/amd64 and ARM64, including Linux under WSL. It requires `curl` and `sudo`; Go is not required.
 
-Go, curl, and sudo privileges are required. You will be asked for your sudo password during installation.
+### Install a release binary manually
 
-#### Option 2: Manual installation
-
-If the installation script doesn't work, install manually:
+Download the asset for your operating system and architecture from the [latest release](https://github.com/jacobrinaldi/mkcmd/releases/latest), then install it:
 
 ```bash
-curl -fL https://raw.githubusercontent.com/jacobrinaldi/mkcmd/main/cmd.go -o /tmp/cmd.go
-go build -o /tmp/mkcmd /tmp/cmd.go
-sudo install -m 755 /tmp/mkcmd /usr/local/bin/mkcmd
-rm /tmp/cmd.go /tmp/mkcmd
+sudo install -m 755 ./mkcmd-linux-amd64 /usr/local/bin/mkcmd
 ```
+
+Replace `mkcmd-linux-amd64` with the matching asset name. Release assets are named `mkcmd-<os>-<arch>`; the Windows asset is `mkcmd.exe-windows-amd64`.
 
 ## Verify Installation
 
@@ -78,32 +61,32 @@ Follow the interactive prompts to create a command from your script.
 
 ## Troubleshooting
 
-### `curl: command not found` or `go: command not found`
+### `curl: command not found`
 
-Install curl and Go:
+Install curl:
 
 **Ubuntu/Debian:**
 
 ```bash
 sudo apt update
-sudo apt install curl golang-go
+sudo apt install curl
 ```
 
 **Fedora:**
 
 ```bash
-sudo dnf install curl golang
+sudo dnf install curl
 ```
 
 **Arch Linux:**
 
 ```bash
-sudo pacman -S curl go
+sudo pacman -S curl
 ```
 
 ### `Permission denied`
 
-Make sure you run the installer with:
+Make sure the installer is executable and run it as your normal user; it uses `sudo` when installing:
 
 ```bash
 chmod +x install.sh
@@ -126,20 +109,12 @@ export PATH="/usr/local/bin:$PATH"
 
 ### GitHub download errors
 
-Test the download:
-
-```bash
-curl -fL https://raw.githubusercontent.com/jacobrinaldi/mkcmd/main/cmd.go -o /tmp/cmd.go
-```
-
-If this fails, check your internet connection and GitHub access.
+Confirm that the latest release includes the binary for your OS and architecture, and check your internet connection and GitHub access.
 
 ## Requirements
 
-- Linux, Mac or WSL
-- Go and curl (for installation)
-- git (for install via git clone)
-- sudo privileges (for system-wide installation)
+- Linux, macOS, or WSL
+- `curl` and `sudo` for the install script
 
 ## Contributing
 
@@ -154,4 +129,3 @@ Feel free to open an issue or submit a pull request.
 - JavaScript
 - Ruby
 - Bash
-
