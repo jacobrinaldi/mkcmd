@@ -71,10 +71,8 @@ mkcmd
 Run:
 
 ```bash
-mkcmd
+mkcmd <lang> <cmdName> <path> <projectName>
 ```
-
-Follow the interactive prompts to create a command from your script.
 
 ## Troubleshooting
 
@@ -154,4 +152,8 @@ Feel free to open an issue or submit a pull request.
 - JavaScript
 - Ruby
 - Bash
+- Go / Golang
+
+## License
+MIT
 
