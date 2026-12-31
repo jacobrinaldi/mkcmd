@@ -1,4 +1,4 @@
-name: Build and Release with SLSA L3
+name: Build and release binaries
 
 on:
   push:
@@ -11,8 +11,6 @@ permissions:
 jobs:
   build-and-release:
     runs-on: ubuntu-latest
-    outputs:
-      hashes: ${{ steps.hash.outputs.digests }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -20,34 +18,26 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version: 'stable'
+          go-version: stable
 
       - name: Build binaries
         run: |
+          set -euo pipefail
           mkdir -p dist
           for target in "linux/amd64" "linux/arm64" "darwin/amd64" "darwin/arm64" "windows/amd64"; do
             OS="${target%%/*}"
             ARCH="${target##*/}"
             BINARY="mkcmd"
             [ "$OS" = "windows" ] && BINARY="mkcmd.exe"
-            GOOS="$OS" GOARCH="$ARCH" CGO_ENABLED=0 go build -o "dist/${BINARY}-${OS}-${ARCH}" .
+            GOOS="$OS" GOARCH="$ARCH" CGO_ENABLED=0 go build -o "dist/${BINARY}-${OS}-${ARCH}" ./cmd.go
           done
-
-      - name: Create release
-        uses: softprops/action-gh-release@v3
-        with:
-          files: dist/*
-          draft: true
-
-      - name: Generate checksums
-        id: hash
-        run: |
-          set -euo pipefail
           cd dist
           sha256sum * > ../checksums.txt
-          echo "digests=$(base64 -w0 ../checksums.txt)" >> "$GITHUB_OUTPUT"
 
-  provenance:
-    needs: [build-and-release]
-    permissions:
-      actions
+      - name: Publish release assets
+        uses: softprops/action-gh-release@v3
+        with:
+          files: |
+            dist/*
+            checksums.txt
+          generate_release_notes: true
