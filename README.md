@@ -71,7 +71,7 @@ mkcmd
 Run:
 
 ```bash
-mkcmd <lang> <cmdName> <path> <projectName>
+mkcmd <full path (ex, Downloads/main.py)> <command name>
 ```
 
 ## Troubleshooting
@@ -147,12 +147,7 @@ Feel free to open an issue or submit a pull request.
 
 ## Language support
 
-- Lua
-- Python
-- JavaScript
-- Ruby
-- Bash
-- Go / Golang
+- due to the rewrite *hopefully* all langauges that are **interpreted** work i will most likely be adding back go support
 
 ## License
 MIT
